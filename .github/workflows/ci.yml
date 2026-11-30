@@ -3,9 +3,9 @@ name: CI
 on:
   pull_request:
     paths-ignore: ["**.md"]
+  # Every push to main runs CI, docs-only ones too: Deploy waits for a green CI run, and main is what production serves.
   push:
     branches: [main]
-    paths-ignore: ["**.md"]
 
 concurrency:
   group: ci-${{ github.ref }}
